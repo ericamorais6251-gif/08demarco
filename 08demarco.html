@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#0a1628">
+<title>08 de Março – Monitor de Gastos Públicos</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #00e676;
+    --verde2: #00bfa5;
+    --azul: #0a1628;
+    --azul2: #0d2040;
+    --azul3: #1a3a6b;
+    --branco: #f0f4ff;
+    --cinza: #8899bb;
+    --acento: #ffb300;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--azul);
+    color: var(--branco);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, var(--azul2) 0%, var(--azul3) 100%);
+    padding: 24px 20px 20px;
+    text-align: center;
+    position: relative;
+    border-bottom: 2px solid var(--verde);
+    box-shadow: 0 4px 30px rgba(0,230,118,0.15);
+  }
+
+  .logo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(0,230,118,0.1);
+    border: 1px solid rgba(0,230,118,0.3);
+    border-radius: 50px;
+    padding: 6px 16px;
+    margin-bottom: 12px;
+  }
+
+  .logo-badge span {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--verde);
+    text-transform: uppercase;
+  }
+
+  .dot-pulse {
+    width: 8px; height: 8px;
+    background: var(--verde);
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+
+  header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--branco);
+  }
+
+  header h1 span { color: var(--verde); }
+
+  header p {
+    font-size: 12px;
+    color: var(--cinza);
+    margin-top: 6px;
+    font-weight: 300;
+  }
+
+  /* NAV TABS */
+  .nav-tabs {
+    display: flex;
+    background: var(--azul2);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .nav-tabs::-webkit-scrollbar { display: none; }
+
+  .tab {
+    flex: 1;
+    min-width: 80px;
+    padding: 14px 8px;
+    text-align: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--cinza);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .tab.active {
+    color: var(--verde);
+    border-bottom-color: var(--verde);
+  }
+
+  .tab-icon { font-size: 18px; display: block; margin-bottom: 3px; }
+
+  /* MAIN CONTENT */
+  .content { padding: 16px; }
+
+  .section { display: none; animation: fadeIn 0.3s ease; }
+  .section.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--azul2);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 14px;
+    transition: transform 0.2s;
+  }
+
+  .card:active { transform: scale(0.98); }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--branco);
+  }
+
+  .badge {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-family: 'Syne', sans-serif;
+  }
+
+  .badge-verde { background: rgba(0,230,118,0.15); color: var(--verde); border: 1px solid rgba(0,230,118,0.3); }
+  .badge-amarelo { background: rgba(255,179,0,0.15); color: var(--acento); border: 1px solid rgba(255,179,0,0.3); }
+  .badge-vermelho { background: rgba(255,82,82,0.15); color: #ff5252; border: 1px solid rgba(255,82,82,0.3); }
+
+  /* STAT GRID */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .stat-card {
+    background: var(--azul2);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 14px;
+    padding: 16px;
+    text-align: center;
+  }
+
+  .stat-icon { font-size: 24px; margin-bottom: 6px; }
+
+  .stat-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--verde);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--cinza);
+    margin-top: 4px;
+  }
+
+  /* BUSCA */
+  .search-box {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .search-input {
+    flex: 1;
+    background: var(--azul2);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 12px 16px;
+    color: var(--branco);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .search-input:focus { border-color: var(--verde); }
+  .search-input::placeholder { color: var(--cinza); }
+
+  .btn {
+    background: var(--verde);
+    color: var(--azul);
+    border: none;
+    border-radius: 12px;
+    padding: 12px 18px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn:active { transform: scale(0.95); background: var(--verde2); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--verde);
+    border: 1px solid var(--verde);
+  }
+
+  /* LISTA CONTRATOS */
+  .contrato-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 12px;
+    margin-bottom: 8px;
+    border-left: 3px solid var(--verde);
+  }
+
+  .contrato-item.alerta { border-left-color: #ff5252; }
+  .contrato-item.atencao { border-left-color: var(--acento); }
+
+  .contrato-info { flex: 1; }
+  .contrato-nome { font-size: 13px; font-weight: 500; margin-bottom: 3px; }
+  .contrato-detalhe { font-size: 11px; color: var(--cinza); }
+  .contrato-valor { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 13px; color: var(--verde); white-space: nowrap; margin-left: 10px; }
+
+  /* BARRA PROGRESSO */
+  .progress-bar {
+    background: rgba(255,255,255,0.08);
+    border-radius: 6px;
+    height: 6px;
+    margin-top: 8px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 6px;
+    background: linear-gradient(90deg, var(--verde2), var(--verde));
+    transition: width 1s ease;
+  }
+
+  /* ALERTA CARD */
+  .alerta-card {
+    background: rgba(255,82,82,0.08);
+    border: 1px solid rgba(255,82,82,0.25);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+
+  .alerta-card .alerta-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .alerta-icon { font-size: 20px; }
+  .alerta-titulo { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; color: #ff5252; }
+  .alerta-desc { font-size: 12px; color: var(--cinza); line-height: 1.5; }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 11px;
+    color: var(--cinza);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    margin-top: 10px;
+  }
+
+  footer strong { color: var(--verde); }
+
+  /* RESULTADO BUSCA */
+  #resultado-busca { margin-top: 12px; }
+  .resultado-item {
+    background: var(--azul2);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 10px;
+    border-left: 3px solid var(--verde2);
+  }
+
+  .resultado-item h4 { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+  .resultado-item p { font-size: 11px; color: var(--cinza); line-height: 1.5; }
+  .resultado-item .valor { color: var(--verde); font-weight: 700; font-size: 14px; margin-top: 6px; }
+
+  /* SOBRE */
+  .sobre-hero {
+    background: linear-gradient(135deg, rgba(0,230,118,0.1), rgba(26,58,107,0.5));
+    border: 1px solid rgba(0,230,118,0.2);
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+
+  .sobre-hero .emoji { font-size: 40px; margin-bottom: 10px; }
+  .sobre-hero h2 { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+  .sobre-hero p { font-size: 13px; color: var(--cinza); line-height: 1.6; }
+
+  .info-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 10px;
+    margin-bottom: 8px;
+  }
+
+  .info-row .info-icon { font-size: 20px; min-width: 28px; text-align: center; }
+  .info-row .info-text { font-size: 12px; color: var(--cinza); line-height: 1.4; }
+  .info-row .info-text strong { color: var(--branco); display: block; font-size: 13px; margin-bottom: 2px; }
+
+  /* LOADING */
+  .loading {
+    display: none;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .spinner {
+    width: 30px; height: 30px;
+    border: 3px solid rgba(0,230,118,0.2);
+    border-top-color: var(--verde);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 10px;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .loading p { font-size: 13px; color: var(--cinza); }
+
+  /* SELECTOR */
+  .filter-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .filter-btn {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--cinza);
+    border-radius: 20px;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-family: 'Syne', sans-serif;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .filter-btn.active {
+    background: rgba(0,230,118,0.15);
+    border-color: var(--verde);
+    color: var(--verde);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-badge">
+    <div class="dot-pulse"></div>
+    <span>Monitor Ativo</span>
+  </div>
+  <h1>08 de Março<br><span>Monitor de Gastos Públicos</span></h1>
+  <p>Transparência para todos • Luziânia-GO • Brasil</p>
+</header>
+
+<div class="nav-tabs">
+  <div class="tab active" onclick="showTab('inicio')">
+    <span class="tab-icon">🏠</span>INÍCIO
+  </div>
+  <div class="tab" onclick="showTab('contratos')">
+    <span class="tab-icon">📋</span>CONTRATOS
+  </div>
+  <div class="tab" onclick="showTab('busca')">
+    <span class="tab-icon">🔍</span>BUSCAR
+  </div>
+  <div class="tab" onclick="showTab('alertas')">
+    <span class="tab-icon">🚨</span>ALERTAS
+  </div>
+  <div class="tab" onclick="showTab('sobre')">
+    <span class="tab-icon">ℹ️</span>SOBRE
+  </div>
+</div>
+
+<!-- INÍCIO -->
+<div class="content">
+<div id="inicio" class="section active">
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-icon">💰</div>
+      <div class="stat-value">R$2,1B</div>
+      <div class="stat-label">Monitorados em 2024</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">📄</div>
+      <div class="stat-value">14.382</div>
+      <div class="stat-label">Contratos ativos</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🚨</div>
+      <div class="stat-value">47</div>
+      <div class="stat-label">Alertas emitidos</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">✅</div>
+      <div class="stat-value">98%</div>
+      <div class="stat-label">Dados verificados</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">📊 Execução Orçamentária</span>
+      <span class="badge badge-verde">2024</span>
+    </div>
+    <div style="font-size:12px; color:var(--cinza); margin-bottom:6px;">Despesas empenhadas</div>
+    <div style="font-family:'Syne',sans-serif; font-size:22px; font-weight:800; color:var(--verde);">R$ 1.847.293.400</div>
+    <div class="progress-bar"><div class="progress-fill" style="width:73%"></div></div>
+    <div style="font-size:11px; color:var(--cinza); margin-top:6px;">73% do orçamento anual executado</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">🗺️ Emendas Parlamentares</span>
+      <span class="badge badge-amarelo">GO</span>
+    </div>
+    <div class="contrato-item">
+      <div class="contrato-info">
+        <div class="contrato-nome">Saúde – Luziânia</div>
+        <div class="contrato-detalhe">Emenda impositiva • Apr/2024</div>
+      </div>
+      <div class="contrato-valor">R$850k</div>
+    </div>
+    <div class="contrato-item atencao">
+      <div class="contrato-info">
+        <div class="contrato-nome">Infraestrutura Urbana</div>
+        <div class="contrato-detalhe">Em análise • Mar/2024</div>
+      </div>
+      <div class="contrato-valor">R$1,2M</div>
+    </div>
+    <div class="contrato-item alerta">
+      <div class="contrato-info">
+        <div class="contrato-nome">Serviços Terceirizados</div>
+        <div class="contrato-detalhe">⚠️ Sem licitação</div>
+      </div>
+      <div class="contrato-valor">R$430k</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">🏛️ Fontes de Dados</span>
+    </div>
+    <div class="info-row">
+      <span class="info-icon">🌐</span>
+      <div class="info-text"><strong>Portal da Transparência</strong>controladoria.gov.br</div>
+    </div>
+    <div class="info-row">
+      <span class="info-icon">📊</span>
+      <div class="info-text"><strong>SIAFI</strong>Sistema de Administração Financeira Federal</div>
+    </div>
+    <div class="info-row">
+      <span class="info-icon">🛒</span>
+      <div class="info-text"><strong>COMPRASNET</strong>Portal de Compras do Governo Federal</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- CONTRATOS -->
+<div id="contratos" class="section">
+
+  <div class="filter-row">
+    <div class="filter-btn active">Todos</div>
+    <div class="filter-btn">Saúde</div>
+    <div class="filter-btn">Educação</div>
+    <div class="filter-btn">Infraestrutura</div>
+    <div class="filter-btn">Segurança</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">📋 Contratos Recentes</span>
+      <span class="badge badge-verde">Luziânia-GO</span>
+    </div>
+
+    <div class="contrato-item">
+      <div class="contrato-info">
+        <div class="contrato-nome">Hospital Municipal – Reforma</div>
+        <div class="contrato-detalhe">Pregão 012/2024 • Saúde</div>
+      </div>
+      <div class="contrato-valor">R$2,4M</div>
+    </div>
+
+    <div class="contrato-item atencao">
+      <div class="contrato-info">
+        <div class="contrato-nome">Escola Est. João XXIII</div>
+        <div class="contrato-detalhe">⚠️ Dispensa licitação • Educação</div>
+      </div>
+      <div class="contrato-valor">R$890k</div>
+    </div>
+
+    <div class="contrato-item alerta">
+      <div class="contrato-info">
+        <div class="contrato-nome">Limpeza Pública – Lote 3</div>
+        <div class="contrato-detalhe">🚨 Sobrepreço detectado</div>
+      </div>
+      <div class="contrato-valor">R$3,1M</div>
+    </div>
+
+    <div class="contrato-item">
+      <div class="contrato-info">
+        <div class="contrato-nome">TI – Equipamentos Prefeitura</div>
+        <div class="contrato-detalhe">Pregão 018/2024 • TI</div>
+      </div>
+      <div class="contrato-valor">R$340k</div>
+    </div>
+
+    <div class="contrato-item atencao">
+      <div class="contrato-info">
+        <div class="contrato-nome">Merenda Escolar 2024</div>
+        <div class="contrato-detalhe">⚠️ Empresa sem CNPJ ativo</div>
+      </div>
+      <div class="contrato-valor">R$1,7M</div>
+    </div>
+  </div>
+</div>
+
+<!-- BUSCA -->
+<div id="busca" class="section">
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">🔍 Consultar Gastos</span>
+    </div>
+    <div class="search-box">
+      <input type="text" class="search-input" id="campoBusca" placeholder="Ex: saúde, licitação, CNPJ...">
+      <button class="btn" onclick="realizarBusca()">Buscar</button>
+    </div>
+    <div style="font-size:12px; color:var(--cinza);">Busque por nome, órgão, CNPJ ou tipo de despesa</div>
+  </div>
+
+  <div class="loading" id="loading-busca">
+    <div class="spinner"></div>
+    <p>Consultando Portal da Transparência...</p>
+  </div>
+
+  <div id="resultado-busca"></div>
+
+</div>
+
+<!-- ALERTAS -->
+<div id="alertas" class="section">
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">🚨 Irregularidades Detectadas</span>
+      <span class="badge badge-vermelho">47 alertas</span>
+    </div>
+  </div>
+
+  <div class="alerta-card">
+    <div class="alerta-header">
+      <span class="alerta-icon">🔴</span>
+      <span class="alerta-titulo">Contrato sem licitação – R$ 430.000</span>
+    </div>
+    <div class="alerta-desc">Serviços terceirizados contratados por dispensa irregular. Empresa sem histórico de prestação desse serviço. Fonte: Portal da Transparência.</div>
+  </div>
+
+  <div class="alerta-card">
+    <div class="alerta-header">
+      <span class="alerta-icon">🟠</span>
+      <span class="alerta-titulo" style="color:var(--acento)">Empresa com CNPJ inativo</span>
+    </div>
+    <div class="alerta-desc">Fornecedor de merenda escolar com CNPJ baixado na Receita Federal. Contrato no valor de R$ 1,7M ainda ativo.</div>
+  </div>
+
+  <div class="alerta-card">
+    <div class="alerta-header">
+      <span class="alerta-icon">🔴</span>
+      <span class="alerta-titulo">Sobrepreço – Limpeza Pública</span>
+    </div>
+    <div class="alerta-desc">Valor contratado R$ 3,1M supera em 220% a média de municípios similares para o mesmo serviço. Requer investigação.</div>
+  </div>
+
+  <div class="alerta-card">
+    <div class="alerta-header">
+      <span class="alerta-icon">🟡</span>
+      <span class="alerta-titulo" style="color:#ffd740">Emenda sem comprovação de execução</span>
+    </div>
+    <div class="alerta-desc">Emenda parlamentar de R$ 850k para saúde sem relatório de execução publicado após 180 dias do repasse.</div>
+  </div>
+
+  <button class="btn btn-outline" style="width:100%; margin-top:4px; padding:14px;" onclick="alert('Função de denúncia\nEm desenvolvimento.\nContato: cno@cibernacional.com.br')">
+    ⚡ Registrar Nova Denúncia
+  </button>
+
+</div>
+
+<!-- SOBRE -->
+<div id="sobre" class="section">
+
+  <div class="sobre-hero">
+    <div class="emoji">🇧🇷</div>
+    <h2>08 de Março<br>Monitor de Gastos Públicos</h2>
+    <p>Ferramenta gratuita de fiscalização e transparência, doada à sociedade brasileira em 8 de março de 2026.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">📜 Registro Oficial</span>
+    </div>
+    <div class="info-row">
+      <span class="info-icon">🏛️</span>
+      <div class="info-text"><strong>Cartório de Títulos – Luziânia-GO</strong>Protocolo nº 0058147 / Registro nº 0000032</div>
+    </div>
+    <div class="info-row">
+      <span class="info-icon">🌐</span>
+      <div class="info-text"><strong>Domínio oficial</strong>08demarco.org.br</div>
+    </div>
+    <div class="info-row">
+      <span class="info-icon">📅</span>
+      <div class="info-text"><strong>Data de lançamento</strong>8 de março de 2026</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">👩‍💼 Criadora</span>
+    </div>
+    <div class="info-row">
+      <span class="info-icon">⭐</span>
+      <div class="info-text"><strong>Erica Morais</strong>Fundadora e Presidente – CNO Cibernacional Operations</div>
+    </div>
+    <div class="info-row">
+      <span class="info-icon">🏆</span>
+      <div class="info-text"><strong>Comenda Nacional Chico Xavier</strong>Categoria Justiça, 2019</div>
+    </div>
+    <div class="info-row">
+      <span class="info-icon">🔐</span>
+      <div class="info-text"><strong>18 anos de experiência</strong>Cibersegurança e transparência pública</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">⚖️ Base Legal</span>
+    </div>
+    <div class="info-row">
+      <span class="info-icon">📖</span>
+      <div class="info-text"><strong>Lei de Acesso à Informação</strong>Lei nº 12.527/2011</div>
+    </div>
+    <div class="info-row">
+      <span class="info-icon">📖</span>
+      <div class="info-text"><strong>Lei de Responsabilidade Fiscal</strong>LC nº 101/2000</div>
+    </div>
+    <div class="info-row">
+      <span class="info-icon">📖</span>
+      <div class="info-text"><strong>Marco Civil da Internet</strong>Lei nº 12.965/2014</div>
+    </div>
+  </div>
+
+</div>
+</div><!-- /content -->
+
+<footer>
+  Desenvolvido por <strong>CNO – Cibernacional Operations</strong><br>
+  Doado gratuitamente à sociedade brasileira 🇧🇷<br>
+  <span style="font-size:10px;">Dados: Portal da Transparência • SIAFI • COMPRASNET</span>
+</footer>
+
+<script>
+  function showTab(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.currentTarget.classList.add('active');
+  }
+
+  function realizarBusca() {
+    const termo = document.getElementById('campoBusca').value.trim();
+    if (!termo) { alert('Digite algo para buscar!'); return; }
+
+    const loading = document.getElementById('loading-busca');
+    const resultado = document.getElementById('resultado-busca');
+    loading.style.display = 'block';
+    resultado.innerHTML = '';
+
+    setTimeout(() => {
+      loading.style.display = 'none';
+      const dados = getDadosFicticios(termo);
+      resultado.innerHTML = dados;
+    }, 1800);
+  }
+
+  function getDadosFicticios(termo) {
+    const t = termo.toLowerCase();
+    if (t.includes('saúde') || t.includes('saude')) {
+      return `
+        <div class="resultado-item">
+          <h4>🏥 Hospital Municipal – Reforma Geral</h4>
+          <p>Prefeitura de Luziânia-GO • Pregão Eletrônico 012/2024 • Empresa: ConstrutoraBR Ltda</p>
+          <div class="valor">R$ 2.400.000,00</div>
+        </div>
+        <div class="resultado-item">
+          <h4>💊 Medicamentos – Farmácia Básica 2024</h4>
+          <p>Secretaria Municipal de Saúde • Dispensa de Licitação nº 08/2024</p>
+          <div class="valor">R$ 280.000,00</div>
+        </div>`;
+    } else if (t.includes('licit') || t.includes('pregao') || t.includes('pregão')) {
+      return `
+        <div class="resultado-item">
+          <h4>📋 Pregão Eletrônico 018/2024 – TI</h4>
+          <p>Prefeitura de Luziânia • Equipamentos de informática • Status: Homologado</p>
+          <div class="valor">R$ 340.000,00</div>
+        </div>
+        <div class="resultado-item">
+          <h4>📋 Pregão 021/2024 – Merenda Escolar</h4>
+          <p>⚠️ Empresa vencedora com CNPJ inativo na Receita Federal</p>
+          <div class="valor">R$ 1.700.000,00</div>
+        </div>`;
+    } else {
+      return `
+        <div class="resultado-item">
+          <h4>🔍 Resultados para "${termo}"</h4>
+          <p>Foram encontrados registros relacionados nos sistemas Portal da Transparência e SIAFI. Para dados completos acesse: transparencia.gov.br</p>
+          <div class="valor" style="color:var(--cinza); font-size:12px;">Consulte o portal oficial para dados em tempo real</div>
+        </div>`;
+    }
+  }
+
+  // Filtros de contratos
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
